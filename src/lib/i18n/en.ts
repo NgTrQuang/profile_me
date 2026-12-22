@@ -1,7 +1,102 @@
 /** English translations */
 
-import { a } from 'framer-motion/client';
-import type { Translations } from './vi';
+import type { Translations, ProjectText, RoleText } from './vi';
+
+const projectsData: ProjectText[] = [
+  {
+    id: 'hpk-esmart',
+    title: 'Real-Time IoT Communication System (HPK eSMART)',
+    kind: 'Full-Stack · HPK Vietnam',
+    description: 'Real-time IoT platform connecting devices, backend services, and web/mobile applications.',
+    highlights: [
+      'Led most of the design and development of the platform: backend, web, mobile, and firmware.',
+      'Implemented two-way device communication: readings sent over HTTP, control commands received over MQTT; tested with about 10 devices.',
+      'Built a data pipeline with a Redis queue and workers writing to MongoDB in batches, separating data intake from database writes.',
+      'Developed ESP8266/ESP32 firmware: reading power meters over Modbus RTU, and controlling solar-panel cleaning robots and water valves.',
+      'Built registration and login flows with OTP and JWT.',
+      'Developed APIs for monitoring, statistics, and electricity and water billing.',
+      'Deployed and operated the system with Nginx and PM2 at small scale (5-6 devices installed on site), troubleshooting from logs and process status.',
+    ],
+  },
+  {
+    id: 'rtsp-recognition',
+    title: 'RTSP Video Processing & Human Recognition System',
+    kind: 'Desktop Application',
+    description: 'Real-time video processing system for RTSP camera streams with detection and identity recognition.',
+    highlights: [
+      'Defined the requirements and developed a desktop application with AI assistance, using ordinary RTSP cameras in place of dedicated recognition cameras; stayed at the trial stage, not rolled out to customers.',
+      'Chose CPU inference to suit everyday PCs; went from 2 to 6 simultaneous cameras on an i5-9300H laptop by sharing one model, using sub-streams and dropping excess frames.',
+      'Recognition with a pretrained model: embeddings stored in PostgreSQL (pgvector) and matched in memory.',
+      'Saved logs locally first and automatically resent them to the server once the network was back.',
+    ],
+  },
+  {
+    id: 'ecommerce',
+    title: 'E-Commerce Platforms (2 Systems)',
+    kind: 'Full-Stack · Freelance',
+    description: 'Full-stack online store platform, customised and delivered as source code to two clients.',
+    highlights: [
+      'Built a full-stack e-commerce platform and customised it into two systems for clients.',
+      'Built RESTful APIs for product, order, and authentication modules.',
+      'Designed flexible MongoDB schemas for order workflows.',
+      'Integrated PayPal checkout (sandbox) with server-side payment confirmation.',
+      'Delivered a responsive UI using React and TailwindCSS.',
+    ],
+  },
+  {
+    id: 'iot-loadtest',
+    title: 'IoT Data Ingestion Load Test',
+    description:
+      'AI-assisted experiment: 1000 simulated devices sending readings through an API, Redis Streams, and a worker into MongoDB. No readings lost, even when the worker was killed; about 1,800 readings/s at most on a single i5-9300H laptop.',
+  },
+  {
+    id: 'book-marketplace',
+    title: 'Online Book Marketplace System',
+    description:
+      'Graduation thesis, built solo: a book e-commerce platform with a Java (Spring) backend in a layered Controller - Service - Repository architecture: authentication, product catalog, order lifecycle, VNPay payments (sandbox), and an admin dashboard.',
+  },
+  {
+    id: 'chatflow',
+    title: 'ChatFlow — Real-Time Chat Application',
+    description:
+      'Full-stack chat platform with public/private rooms and direct messages, JWT authentication, friend management, and online presence via Socket.io, backed by PostgreSQL and Redis caching.',
+  },
+  {
+    id: 'weather-point',
+    title: 'The Weather Point',
+    description:
+      'Weather app aggregating weather, air quality, and location data, focused on asynchronous data handling and real-time updates.',
+  },
+  {
+    id: 'financial-stats',
+    title: 'Financial Asset Statistics Website',
+    description: 'Interactive web app presenting financial asset data and statistics visually through charts.',
+  },
+  {
+    id: 'evolution-systems',
+    title: 'The Evolution of Modern Systems',
+    description:
+      'Informational website showing how software systems and modern application architectures evolved over time.',
+  },
+  {
+    id: 'card-creator',
+    title: 'Dynamic Card Creator',
+    description:
+      'Browser-based app for creating personalized cards, built on reusable components and multiple templates.',
+  },
+];
+
+const primaryRoles: RoleText[] = [
+  { title: 'Backend Developer (Node.js)', note: 'RESTful APIs, MongoDB/PostgreSQL, MQTT, production operations' },
+  { title: 'Full-Stack Developer', note: 'Node.js, React, Flutter — from data modeling to deployment' },
+];
+
+const openRoles: RoleText[] = [
+  { title: 'IoT / Device Integration Developer', note: 'ESP8266/ESP32 firmware, Modbus RTU, MQTT, and the server side that receives the data' },
+  { title: 'Junior Data Analyst', note: 'Data collection & processing pipelines, SQL, Python' },
+  { title: 'Technical Support / IT Helpdesk / Application Support', note: 'Customer support for software, e-invoicing, and POS devices; troubleshooting on Linux, Nginx, PM2' },
+  { title: 'System Integration', note: 'Third-party APIs, payment gateways, connected devices' },
+];
 
 const en: Translations = {
   // Navigation
@@ -16,45 +111,66 @@ const en: Translations = {
   // Home page
   home: {
     availableForWork: 'Available for work',
-    tagline: 'Software Engineer',
+    tagline: 'Software Developer',
     description:
-      'Full-Stack Software Engineer with experience building scalable web applications and real-time systems using React and Node.js.',
+      'Software Developer with 2+ years of experience, focused on Node.js backends and IoT systems: from ESP8266/ESP32 firmware and data-ingestion APIs to web and mobile applications.',
     viewProjects: 'View Projects',
     contactMe: 'Contact Me',
-    downloadCV: 'Download CV',
+    stats: {
+      experience: 'Years of experience',
+      cameras: 'Concurrent cameras after tuning',
+      projects: 'Professional & personal projects',
+    },
+    featuredTitle: 'Featured Work',
+    featuredSubtitle: "Systems I've helped build and operate in real-world work.",
+    viewAll: 'View all projects',
   },
 
   // About page
   about: {
     title: 'About Me',
     seoDescription: 'Learn more about {name} — skills, experience, and background.',
-    bio1: 'Full-Stack Software Engineer with a focus on backend and systems development, experienced in building scalable web applications and handling real-time data. Participated in the development of IoT device monitoring and control systems, implementing device-server communication via MQTT (EMQX).',
-    bio2: 'Experienced in designing RESTful APIs with Node.js (Express), system organization and performance optimization, and possesses frontend expertise with ReactJS for end-to-end product development.',
-    bio3: 'Technical thinking focused on problem analysis, designing efficient systems that balance performance, scalability, and maintainability. Aimed at building sustainable solutions aligned with the long-term development goals of the product and the business.',
-    bio4: 'Willing to learn and adapt to new technologies, especially Java in a production environment.',
-    skillsTitle: 'Skills & Technologies',
-    techStackTitle: 'Tech Stack',
+    bio1: 'Software Developer with 2+ years of experience, focused on Node.js backends and IoT systems: from ESP8266/ESP32 firmware and data-ingestion APIs to web and mobile applications.',
+    bio2: 'Experienced in developing RESTful APIs, integrating application components, managing PostgreSQL and MongoDB databases, and maintaining real-time application systems. Familiar with Linux server environments, Nginx, PM2, and production application maintenance.',
+    bio3: 'Skilled in system integration, data processing, troubleshooting, and AI-assisted development, always testing and adapting code to fit the architecture before using it in a project.',
+    careerTitle: 'Career Direction',
+    career:
+      'Working toward a Solution Architect role in the long term: understanding business problems, choosing the right technologies, and designing solutions that connect every component — from devices and backend to applications — built on growing experience in backend development, system integration, and production operations.',
+    skillsTitle: 'Technical Skills',
     experienceTitle: 'Work Experience',
     educationTitle: 'Education',
     certificationsTitle: 'Certifications',
-    interestsTitle: 'Interests',
+  },
+
+  // Skill group titles (keys match SKILL_GROUPS in constants)
+  skillGroups: {
+    backend: 'Backend & Integration',
+    iot: 'IoT & Firmware',
+    database: 'Database',
+    languages: 'Programming Languages',
+    security: 'API & Security',
+    frontend: 'Frontend & Mobile',
+    devops: 'Deployment & DevOps',
+    ai: 'AI-assisted Development',
   },
 
   // Projects page
   projects: {
     title: 'Projects',
-    seoDescription: 'A showcase of my recent projects and open-source contributions.',
-    subtitle: "A collection of projects I've built — from open-source tools to full-stack applications.",
-    featured: 'Featured',
+    seoDescription: 'Professional and personal projects by {name} — real-time IoT, video processing, e-commerce, and web applications.',
+    subtitle: "Systems I've built in real-world work, plus personal projects for learning and experimenting with technology.",
+    professionalTitle: 'Professional Projects',
+    personalTitle: 'Personal & Study Projects',
     demo: 'Demo',
     source: 'Source',
+    confidential: 'Source code owned by company/client — not public',
   },
 
   // Blog page
   blog: {
     title: 'Blog',
-    seoDescription: 'Thoughts on web development, design, and technology.',
-    subtitle: 'Thoughts, tutorials, and insights on web development and design.',
+    seoDescription: 'Articles on backend, IoT, data processing, and running systems.',
+    subtitle: 'Approaches and lessons on backend, IoT, data processing, and running systems.',
     noPosts: 'No posts yet. Check back soon!',
     backToBlog: 'Back to Blog',
     minRead: 'min read',
@@ -63,9 +179,18 @@ const en: Translations = {
   // Contact page
   contact: {
     title: 'Get in Touch',
-    seoDescription: "Get in touch with {name}. Let's build something together.",
+    seoDescription:
+      'Contact {name} — open to Backend / Full-Stack Developer opportunities in Vinh Long, Can Tho, Ho Chi Minh City, or remote.',
     subtitle:
-      "Have a project in mind, want to collaborate, or just want to say hi? Feel free to reach out. I'm always open to interesting conversations and opportunities.",
+      "I'm looking for a full-time opportunity. If your company is hiring for a suitable role, I'd be glad to hear from you by email — I'm available for interviews and can share a detailed CV on request.",
+    rolesTitle: 'Target Roles',
+    primaryRoles,
+    openRolesTitle: 'Also Open To',
+    openRolesIntro:
+      "Beyond my main roles, I'm open to related positions that match my hands-on experience — especially work involving system integration, data processing, and operations:",
+    openRoles,
+    locationsTitle: 'Work Locations',
+    locations: ['Vinh Long', 'Can Tho', 'Ho Chi Minh City', 'Remote'],
     emailLabel: 'Email',
     socialLabel: 'Social',
     copied: 'Copied!',
@@ -74,8 +199,7 @@ const en: Translations = {
 
   // Footer
   footer: {
-    builtWith: 'Built with',
-    and: 'Privacy Policy | Terms of Service | Legal Notice',
+    legal: 'Privacy Policy · Terms of Service',
   },
 
   // Command palette
@@ -86,6 +210,8 @@ const en: Translations = {
     theme: 'Theme',
     lightMode: 'Light Mode',
     darkMode: 'Dark Mode',
+    open: 'Open command palette',
+    search: 'Quick search',
   },
 
   // Theme toggle
@@ -100,38 +226,24 @@ const en: Translations = {
     label: 'EN',
   },
 
-  // Education
-  education: {
-    university: 'Can Tho University',
-    major: 'Information Technology',
-    period: '2019 — 2024',
-  },
-
-  // Certifications
-  certifications: [
-    { name: 'English Certificate', level: 'B1' },
-    { name: 'Driving License', level: 'B2' },
-  ],
-
-  // Interests
-  interests: [
-    'Exploring open-source projects',
-    'Building experimental web applications',
-    'Reading books and listening to music',
-  ],
-
   // Experiences
   experiences: [
     {
-      title: 'Full-Stack Engineer',
+      title: 'Full-Stack Engineer (Cross-functional role)',
       company: 'HPK Vietnam Tech & Training JSC',
-      period: 'Dec 2024 — Present',
+      period: 'Dec 2024 — Sep 2026',
       description: [
-        'Develop and operate a support system for remote monitoring and control of IoT devices (electricity, water).',
-        'Design and build a RESTful API using Node.js (Express), processing data and synchronizing device status.',
-        'Implement real-time communication via MQTT (EMQX).',
-        'Design database and priority levels for maintenance system.',
-        'Configure production environment using Nginx and PM2.'
+        'Developed and maintained web and mobile applications integrated with backend services and real-time IoT devices.',
+        'Designed and implemented RESTful APIs for communication between frontend applications, backend services, and connected devices.',
+        'Worked with PostgreSQL and MongoDB to manage application data and support business workflows.',
+        'Implemented data processing with Redis and device communication using MQTT/EMQX.',
+        'Developed ESP8266/ESP32 firmware for power-meter readers, water-valve controllers, and solar-panel cleaning robots.',
+        'Participated in application deployment, production maintenance, and troubleshooting in Linux environments using Nginx and PM2.',
+        'Maintained existing company software and supported its customers, including a sales-data and e-invoicing system for fuel stations.',
+        'Resolved customer e-invoice errors together with e-invoice service providers.',
+        'Installed and configured devices and networks at fuel stations across several provinces; maintained the hardware at 4-5 stations and later provided remote support.',
+        'Tested and proposed solutions for a school management system connected to the recognition app over HTTP.',
+        'Validated business logic, data flow, database relationships, and access control to ensure application reliability.',
       ],
     },
     {
@@ -139,10 +251,9 @@ const en: Translations = {
       company: 'Freelancer',
       period: 'Dec 2023 — Dec 2024',
       description: [
-        'Develop full-stack e-commerce systems on demand, including product management and order processing.',
-        'Build RESTful APIs with Node.js (Express), handle business logic, and integrate with MongoDB databases.',
-        'Design responsive interfaces using ReactJS and TailwindCSS.',
-        'Customize the system to meet various functional and architectural requirements.',
+        'Developed end-to-end web applications, including e-commerce platforms with full backend and frontend implementation.',
+        'Built RESTful APIs and designed modular frontend architectures using React.',
+        'Designed data models, completed the products, and handed over the source code to clients.',
       ],
     },
     {
@@ -150,55 +261,25 @@ const en: Translations = {
       company: 'Besoft Co., Ltd',
       period: 'Sep 2023 — Dec 2023',
       description: [
-        'Assisting in processing and standardizing documents as required by the project.',
-        'Working in a team environment, adhering to established procedures.',
+        'Processed and edited project documents according to requirements.',
+        'Collaborated with team members in a structured working environment.',
       ],
     },
   ],
 
-  // Projects data
-  projectsData: [
-    {
-      title: 'IoT Monitoring & Control System',
-      description:
-        'Contributed to building a backend system for monitoring and controlling IoT devices (electricity and water meters). Worked with MQTT (EMQX) for real-time communication between devices and servers, and designed APIs to process and synchronize device data. Focused on handling real-time data flow and system reliability. (Details cannot be shared due to confidentiality).',
-    },
-    {
-      title: 'Online Book Marketplace System',
-      description:
-        'Built a full-stack e-commerce platform for online book trading, focusing on scalable system design and clean architecture. Developed backend services using Java (Spring Framework) with layered architecture (Controller - Service - Repository) to manage authentication, product catalog, order lifecycle, and payment workflows. Designed RESTful APIs and integrated VNPAY for online transactions. Implemented a responsive React frontend with optimized state management for product browsing, cart operations, and real-time user interactions. Developed an admin dashboard for managing users, inventory, orders, and business analytics.',
-    },
-    {
-      title: 'Dynamic Card Creator',
-      description:
-        'Developed a web application for creating personalized cards directly in the browser, focusing on a flexible and reusable component-based architecture. Designed dynamic data handling to allow users to configure content and render it across multiple templates. Emphasized maintainability and extensibility in frontend system design.',
-    },
-    {
-      title: 'The Weather Point',
-      description:
-        'Built a real-time weather application that aggregates and presents weather, air quality, and location data. Focused on asynchronous data flow handling, real-time updates, and efficient state management. Designed the system to ensure responsive UI and smooth user experience when working with continuously changing data.',
-    },
-    {
-      title: 'Portfolio Website',
-      description:
-        'Developed a personal portfolio using Next.js and TypeScript with a focus on performance, SEO, and scalability. Designed a modular frontend architecture supporting multi-language content, markdown-based blogging, and theming. Structured for long-term maintainability and extensibility.',
-    },
-    {
-      title: 'The evolution of modern systems',
-      description:
-        'The Evolution of Modern Systems is an informational web project that visually explores how software systems and modern application architectures have evolved over time, presenting key concepts of modern software design and development in an accessible layout. It serves as both an educational resource and a showcase of modern web development patterns.',
-    },
-    {
-      title: 'Financial Asset Statistics Website',
-      description:
-        'Financial Asset Statistics Website is an interactive web application focused on presenting financial asset data and statistics in a clear and visual format. It helps users explore key financial metrics and trends efficiently through a modern frontend interface, showcasing both information architecture and data visualization techniques.',
-    },
-    {
-      title: 'ChatFlow — Real-Time Chat Application',
-      description:
-        'A full-stack real-time chat platform enabling instant messaging through public/private rooms and direct messages. The system features authentication, friend management, online presence tracking, and scalable real-time communication infrastructure with persistent storage and caching.',
-    },
-  ],
+  // Education
+  education: {
+    university: 'Can Tho University',
+    major: 'Major: Information Technology',
+    degree: 'Engineering Degree in Information Technology',
+    period: '2019 — 2024',
+  },
+
+  // Certifications
+  certifications: [{ name: 'B1-level English Certificate', date: '09/2024' }],
+
+  // Projects data (matched by id)
+  projectsData,
 };
 
 export default en;

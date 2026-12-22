@@ -12,7 +12,7 @@ export default function SEOHead({ title, description, path, image, type = 'websi
   const pageTitle = getPageTitle(title);
   const pageDescription = description || SITE_CONFIG.description;
   const canonicalUrl = getCanonicalUrl(path);
-  const ogImage = image || `${SITE_CONFIG.url}/images/og-default.jpg`;
+  const ogImage = image || `${SITE_CONFIG.url}${SITE_CONFIG.avatar}` /* TODO: replace with a 1200x630 OG image */;
 
   return (
     <Head>

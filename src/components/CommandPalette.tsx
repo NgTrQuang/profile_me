@@ -7,6 +7,7 @@ import { Home, User, FolderOpen, BookOpen, Mail, Sun, Moon } from 'lucide-react'
 import { useTheme } from 'next-themes';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useI18n } from '@/lib/i18n';
+import { FEATURES } from '@/lib/constants';
 
 interface CommandPaletteProps {
   open: boolean;
@@ -83,12 +84,14 @@ export default function CommandPalette({ open, onOpenChange }: CommandPalettePro
                   >
                     <FolderOpen className="w-4 h-4" /> {t.nav.projects}
                   </Command.Item>
-                  <Command.Item
-                    onSelect={() => navigate('/blog/')}
-                    className="flex items-center gap-3 px-3 py-2 text-sm rounded-lg cursor-pointer hover:bg-accent data-[selected=true]:bg-accent"
-                  >
-                    <BookOpen className="w-4 h-4" /> {t.nav.blog}
-                  </Command.Item>
+                  {FEATURES.blog && (
+                    <Command.Item
+                      onSelect={() => navigate('/blog/')}
+                      className="flex items-center gap-3 px-3 py-2 text-sm rounded-lg cursor-pointer hover:bg-accent data-[selected=true]:bg-accent"
+                    >
+                      <BookOpen className="w-4 h-4" /> {t.nav.blog}
+                    </Command.Item>
+                  )}
                   <Command.Item
                     onSelect={() => navigate('/contact/')}
                     className="flex items-center gap-3 px-3 py-2 text-sm rounded-lg cursor-pointer hover:bg-accent data-[selected=true]:bg-accent"

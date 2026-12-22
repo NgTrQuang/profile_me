@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://johndoe.dev/sitemap.xml
+Sitemap: https://profile-me-delta.vercel.app/sitemap.xml

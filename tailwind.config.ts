@@ -16,6 +16,7 @@ const config: Config = {
       },
       colors: {
         border: 'hsl(var(--border))',
+        primary: 'hsl(var(--primary) / <alpha-value>)',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         muted: {

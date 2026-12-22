@@ -38,7 +38,9 @@ export default function Layout({ children }: LayoutProps) {
   return (
     <div className="flex min-h-screen flex-col">
       <Header onOpenCommandPalette={() => setCmdOpen(true)} />
-      <AnimatePresence mode="wait">
+      {/* initial={false}: the first page load renders fully visible (no blank page before JS/animation runs);
+          the fade transition only plays when navigating between pages */}
+      <AnimatePresence mode="wait" initial={false}>
         <PageTransition key={router.pathname}>
           {children}
         </PageTransition>

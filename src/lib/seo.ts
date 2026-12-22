@@ -33,7 +33,9 @@ export function getPersonJsonLd() {
     name: SITE_CONFIG.name,
     url: SITE_CONFIG.url,
     email: SITE_CONFIG.email,
-    jobTitle: 'Full-Stack Developer',
+    jobTitle: 'Software Developer',
+    image: `${SITE_CONFIG.url}${SITE_CONFIG.avatar}`,
+    alumniOf: 'Can Tho University',
     sameAs: Object.values(SITE_CONFIG.socials),
   };
 }

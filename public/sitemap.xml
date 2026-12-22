@@ -1,43 +1,123 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://johndoe.dev/</loc>
+    <loc>https://profile-me-delta.vercel.app/</loc>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://johndoe.dev/about/</loc>
+    <loc>https://profile-me-delta.vercel.app/about/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://johndoe.dev/projects/</loc>
+    <loc>https://profile-me-delta.vercel.app/projects/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://johndoe.dev/blog/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://johndoe.dev/contact/</loc>
+    <loc>https://profile-me-delta.vercel.app/contact/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://johndoe.dev/blog/getting-started-with-nextjs/</loc>
-    <changefreq>monthly</changefreq>
+    <loc>https://profile-me-delta.vercel.app/blog/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://profile-me-delta.vercel.app/blog/face-matching-with-embeddings/</loc>
+    <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://johndoe.dev/blog/modern-css-techniques/</loc>
-    <changefreq>monthly</changefreq>
+    <loc>https://profile-me-delta.vercel.app/blog/iot-ingestion-redis-queue/</loc>
+    <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://johndoe.dev/blog/typescript-best-practices/</loc>
-    <changefreq>monthly</changefreq>
+    <loc>https://profile-me-delta.vercel.app/blog/mobile-app-state-and-stale-data/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://profile-me-delta.vercel.app/blog/mqtt-remote-device-control/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://profile-me-delta.vercel.app/blog/multi-camera-rtsp-pipeline/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://profile-me-delta.vercel.app/blog/multi-tenant-authorization/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://profile-me-delta.vercel.app/blog/offline-first-outbox/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://profile-me-delta.vercel.app/blog/otp-and-login-security/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://profile-me-delta.vercel.app/blog/preventing-oversold-orders/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://profile-me-delta.vercel.app/blog/reliable-excel-import/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://profile-me-delta.vercel.app/blog/reliable-modbus-sensor-node/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://profile-me-delta.vercel.app/blog/remote-iot-device-4g-sms/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://profile-me-delta.vercel.app/blog/running-nodejs-in-production/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://profile-me-delta.vercel.app/blog/safe-motor-control-on-esp32/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://profile-me-delta.vercel.app/blog/spring-singleton-payment-state/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://profile-me-delta.vercel.app/blog/spring-transactions-and-side-effects/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://profile-me-delta.vercel.app/blog/time-series-statistics/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://profile-me-delta.vercel.app/blog/usage-billing-idempotent-invoices/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://profile-me-delta.vercel.app/blog/verifying-online-payments/</loc>
+    <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
 </urlset>

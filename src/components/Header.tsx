@@ -2,10 +2,11 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { useState, useMemo } from 'react';
-import { Menu, X } from 'lucide-react';
+import { useState, useMemo, useEffect } from 'react';
+import { Menu, X, Search } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useI18n } from '@/lib/i18n';
+import { FEATURES } from '@/lib/constants';
 import ThemeToggle from './ThemeToggle';
 import LanguageSwitcher from './LanguageSwitcher';
 
@@ -17,15 +18,25 @@ export default function Header({ onOpenCommandPalette }: HeaderProps) {
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
   const { t } = useI18n();
+  /* Shortcut hint: ⌘K on macOS, Ctrl K elsewhere (detected after mount to avoid hydration mismatch) */
+  const [shortcut, setShortcut] = useState('Ctrl K');
 
-  /** Build nav links from translations */
-  const navLinks = useMemo(() => [
-    { href: '/', label: t.nav.home },
-    { href: '/about/', label: t.nav.about },
-    { href: '/projects/', label: t.nav.projects },
-    { href: '/blog/', label: t.nav.blog },
-    { href: '/contact/', label: t.nav.contact },
-  ], [t]);
+  useEffect(() => {
+    if (/Mac|iPhone|iPad/i.test(navigator.userAgent)) setShortcut('⌘K');
+  }, []);
+
+  /** Build nav links from translations (Blog only when enabled) */
+  const navLinks = useMemo(
+    () =>
+      [
+        { href: '/', label: t.nav.home },
+        { href: '/about/', label: t.nav.about },
+        { href: '/projects/', label: t.nav.projects },
+        FEATURES.blog ? { href: '/blog/', label: t.nav.blog } : null,
+        { href: '/contact/', label: t.nav.contact },
+      ].filter((link): link is { href: string; label: string } => link !== null),
+    [t]
+  );
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur-md">
@@ -88,6 +99,17 @@ export default function Header({ onOpenCommandPalette }: HeaderProps) {
 
         {/* Actions */}
         <div className="flex items-center gap-2">
+          {/* Command palette trigger */}
+          <button
+            onClick={onOpenCommandPalette}
+            className="hidden md:inline-flex h-9 items-center gap-2 rounded-lg border border-border px-2.5 text-xs text-muted-foreground hover:bg-accent hover:text-foreground transition-colors"
+            aria-label={t.cmd.open}
+            title={t.cmd.open}
+          >
+            <Search className="w-3.5 h-3.5" />
+            <span>{t.cmd.search}</span>
+            <kbd className="rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-[10px]">{shortcut}</kbd>
+          </button>
           <LanguageSwitcher />
           <ThemeToggle />
 
